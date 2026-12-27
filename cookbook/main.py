@@ -81,6 +81,27 @@ def index():
     return g.response
 
 
+def render_listing(recipes, query=None):
+    page_size = 20
+    try:
+        page = int(request.args.get("page", "1"))
+    except ValueError:
+        flask.abort(404)
+
+    # Identical titles need a stable order across requests, especially for search sets.
+    results = sorted(recipes, key=lambda r: (r.metadata.name, r.metadata.id))
+    pages = max(1, (len(results) + page_size - 1) // page_size)
+    if not 1 <= page <= pages:
+        flask.abort(404)
+
+    start = (page - 1) * page_size
+    g.response.data = flask.render_template(
+        'listing.jinja2', results=results[start:start + page_size], query=query,
+        page=page, pages=pages, total=len(results)
+    )
+    return g.response
+
+
 @app.route('/search')
 @app.route('/<lang>/search')
 def search():
@@ -95,19 +116,14 @@ def search():
         if query.passes(recipe):
             results.add(recipe)
 
-    results = sorted(results, key=lambda r: r.metadata.name)
-
-    g.response.data = flask.render_template('listing.jinja2', results=results, query=query_str)
-    return g.response
+    return render_listing(results, query_str)
 
 
 @app.route("/all")
 @app.route("/<lang>/all")
 def all():
     all_except_hidden = filter(lambda recipe: not recipe.metadata.hide_from_all, book.by_language[lang()])
-    results = sorted(all_except_hidden, key=lambda r: r.metadata.name)
-    g.response.data = flask.render_template('listing.jinja2', results=results)
-    return g.response
+    return render_listing(all_except_hidden)
 
 
 @app.route("/recipe/<recipe_id>")

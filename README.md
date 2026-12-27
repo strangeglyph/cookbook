@@ -20,6 +20,10 @@ This means among other things:
 * Necessary ingredients displayed next to each step
 * Multi-language support
 
+Search and Show All list up to 20 recipes per page. Use the links below the
+results to move between pages, or include `page=2` in the query string to
+link directly to the second page.
+
 (TODO images)
 
 # <a name="deployment"></a> Deployment

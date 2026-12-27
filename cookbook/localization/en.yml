@@ -12,3 +12,6 @@ recipe.servingshint: "Servings:"
 searchbar.hint: Recipe name, tags, ...
 main.showall: Show All
 main.try-common-tags: "Try:"
+listing.pages: Recipe pages
+listing.previous: Previous
+listing.next: Next
