@@ -47,3 +47,10 @@ a.result-tag {
 a:visited.result-tag {
     color: #6f6f7f;
 }
+
+.pagination {
+    display: flex;
+    gap: 1.5em;
+    align-items: center;
+    margin: 3em 0;
+}

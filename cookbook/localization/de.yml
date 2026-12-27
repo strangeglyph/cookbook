@@ -12,3 +12,6 @@ recipe.servingshint: "Portionen:"
 searchbar.hint: Rezeptname, Tags, ...
 main.showall: Alle Anzeigen
 main.try-common-tags: "Versuchs mit:"
+listing.pages: Rezeptseiten
+listing.previous: Zurück
+listing.next: Weiter

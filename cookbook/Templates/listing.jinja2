@@ -15,7 +15,7 @@
     {% include 'header.jinja2' %}
 
     <div id="results" itemscope itemtype="https://schema.org/ItemList">
-        <meta itemprop="numberOfItems" content="{{ results.__len__() }}"/>
+        <meta itemprop="numberOfItems" content="{{ total | default(results | length) }}"/>
         {% if not results %}
             No recipes found!
         {% else %}
@@ -36,4 +36,15 @@
             {% endfor %}
         {% endif %}
     </div>
+    {% if pages is defined and pages > 1 %}
+        <nav class="pagination" aria-label="{{ localize('listing.pages') }}">
+            {% if page > 1 %}
+                <a rel="prev" href="{{ url_for(request.endpoint, page=page-1, query=query) | e }}">{{ localize('listing.previous') }}</a>
+            {% endif %}
+            <span aria-current="page">{{ page }} / {{ pages }}</span>
+            {% if page < pages %}
+                <a rel="next" href="{{ url_for(request.endpoint, page=page+1, query=query) | e }}">{{ localize('listing.next') }}</a>
+            {% endif %}
+        </nav>
+    {% endif %}
 {% endblock %}
