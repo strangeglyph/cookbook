@@ -1,0 +1,65 @@
+body, #content {
+    display: block;
+}
+
+body {
+    background: white;
+    color: black;
+    font-size: 11pt;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+#header, .divider, #footer, .flashes, #recipe-lang,
+#recipe-servings button, .scalar-per-serving {
+    display: none;
+}
+
+#recipe-title {
+    display: block;
+    font-size: 22pt;
+    font-weight: bold;
+    break-after: avoid;
+}
+
+#recipe-servings {
+    display: block;
+    margin-top: .5em;
+    font-weight: bold;
+}
+
+#recipe-ingredients-heading, .recipe-section-heading {
+    display: block;
+    margin: 1em 0 .5em;
+    border-bottom: 1px solid #777;
+    font-size: 14pt;
+    break-after: avoid;
+}
+
+.recipe-section-heading:empty {
+    display: none;
+}
+
+#recipe-ingredients {
+    display: grid;
+    grid-template-columns: max-content max-content auto;
+    column-gap: .75em;
+}
+
+.ingr-amount {
+    text-align: right;
+}
+
+.step {
+    display: grid;
+    grid-template-columns: 28% auto;
+    column-gap: 1em;
+    margin-bottom: .75em;
+    break-inside: avoid;
+}
+
+.step-ingr-hint {
+    display: block;
+    font-size: 10pt;
+    font-style: italic;
+}
