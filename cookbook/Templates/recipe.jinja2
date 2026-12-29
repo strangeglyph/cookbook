@@ -1,4 +1,8 @@
 {% extends "base.jinja2" %}
+{% block head %}
+    {{ super() }}
+    <link rel="stylesheet" href="{{ root }}/static/print.css" media="print"/>
+{% endblock %}
 {% block title %}{{ recipe.name }}{% endblock %}
 {% block header %}{{ recipe.name }}{% endblock %}
 {% block meta %}
